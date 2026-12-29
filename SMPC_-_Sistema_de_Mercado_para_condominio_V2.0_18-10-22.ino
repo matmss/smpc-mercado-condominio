@@ -107,6 +107,15 @@ void loop()
     uint8_t c = RFID.read();
     if (RDM6300.decode(c))
    {
+//Limpa os dados da leitura anterior
+     myFile.close();
+     conteudo = "";
+     usuario = "";
+     nome = "";
+     status = "";
+     c1 = 0;
+     c2 = 0;
+     c3 = 0;
      Serial.print("ID TAG: ");
 //Mostra os dados no serial monitor
 
